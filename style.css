@@ -1,0 +1,257 @@
+/* Google Fonts used in HTML head:
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+*/
+
+:root {
+  --bg: #FAF7F3;
+  --text: #4F4F4F;
+  --text-light: #5F5F5F;
+  --accent: #D8CAB8;
+  --section-light: #F7F5F1;
+  --section-medium: #ECE6DF;
+  --section-dark: #f2efea;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Open Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  scroll-behavior: smooth;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* HERO */
+.hero {
+  width: 100vw;
+  height: 100vh;
+  background: url('assets/images/banner.png') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(250, 247, 243, 0.75);
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.hero__content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero__content p {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .hero__content h1 { font-size: 2.2rem; }
+  .hero__content p { font-size: 1rem; }
+}
+
+/* GENERAL SECTIONS */
+section {
+  padding: 4rem 2rem;
+}
+
+.about-book, .about-author, .newsletter {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+
+.content > div {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* ABOUT THE BOOK */
+.about-book {
+  background: var(--section-light);
+}
+
+.about-book img {
+  width: 300px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.about-book img:hover {
+  transform: scale(1.02);
+}
+
+.about-book h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about-book p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  max-width: 500px;
+  line-height: 1.8;
+}
+
+/* NEWSLETTER */
+.newsletter {
+  background: var(--section-medium);
+  text-align: center;
+}
+
+.newsletter h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.newsletter p {
+  font-size: 1.15rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.8;
+}
+
+.newsletter-form form {
+  max-width: 700px;
+  margin: auto;
+}
+
+.newsletter-form input[type="text"],
+.newsletter-form input[type="email"] {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.newsletter-form button {
+  padding: 0.9rem 1.5rem;
+  background: #1677BE;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  background: #125f97;
+}
+
+.formkit-powered-by-convertkit {
+  font-size: 0.8rem;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.formkit-powered-by-convertkit:hover {
+  opacity: 1;
+}
+
+/* ABOUT THE AUTHOR */
+.about-author {
+  background: var(--section-dark);
+}
+
+.about-author__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  direction: rtl;
+  text-align: right;
+}
+
+.about-author__image {
+  width: 240px;
+  border-radius: 8px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.about-author__image:hover {
+  transform: scale(1.03);
+}
+
+.about-author__text h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about-author__text p {
+  font-size: 1.15rem;
+  color: var(--text-light);
+  max-width: 500px;
+  line-height: 1.9;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #f0ede8;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* MOBILE FIXES */
+@media (max-width: 768px) {
+  .content,
+  .about-book .content,
+  .about-author__container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-book p,
+  .about-author__text p {
+    max-width: 100%;
+    text-align: center;
+  }
+}
